@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100+ ألعاب متصفح مجانية | العاب HTML5 مباشرة</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg,#0a4dff,#00b7ff);
+      color:#fff;
+      line-height: 1.6;
+    }
+    header{
+      text-align:center;
+      padding:25px;
+      background:rgba(0,0,0,.35);
+      border-bottom: 3px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    h1{
+      margin: 0 0 10px 0;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .subtitle{
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .container{
+      max-width:1400px;
+      margin:auto;
+      padding:30px 20px;
+    }
+    .categories{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .category-btn{
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .category-btn:hover{
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    .category-btn.active{
+      background: #008cff;
+      box-shadow: 0 4px 12px rgba(0, 140, 255, 0.4);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+      gap:20px;
+    }
+    .card{
+      position:relative;
+      aspect-ratio:1/1;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,.25);
+      transition:.25s;
+      background:#06235c;
+      border: 2px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card:hover{
+      transform:scale(1.08);
+      box-shadow:0 12px 25px rgba(0,0,0,.4);
+      z-index: 10;
+      border-color: rgba(255,255,255,0.3);
+    }
+    .card img{
+      width:80px;
+      height:80px;
+      object-fit:contain;
+      display:block;
+      border-radius: 15px;
+    }
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.3));
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      opacity:0;
+      transition:.25s;
+      padding:10px;
+    }
+    .card:hover .overlay{
+      opacity:1;
+    }
+    .overlay span{
+      background:#008cff;
+      padding:8px 16px;
+      border-radius:14px;
+      font-size:15px;
+      font-weight:bold;
+      text-align: center;
+      width: 90%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    footer{
+      text-align:center;
+      padding:20px;
+      background:rgba(0,0,0,.25);
+      margin-top:40px;
+      border-top: 2px solid rgba(255,255,255,0.1);
+    }
+    .game-count{
+      margin-top: 10px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .loader{
+      text-align: center;
+      padding: 20px;
+      display: none;
+    }
+    .search-container {
+      max-width: 500px;
+      margin: 25px auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 15px 50px 15px 20px;
+      border-radius: 30px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.2);
+      color: white;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .search-input:focus {
+      border-color: #008cff;
+      background: rgba(0,0,0,0.3);
+    }
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+    }
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .card img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .category-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+      .card img {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 مكتبة ألعاب المتصفح</h1>
+  <p class="subtitle">أكثر من 100 لعبة HTML5 مجانية تلعب مباشرة في المتصفح بدون تحميل</p>
+</header>
+
+<div class="container">
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="🔍 ابحث عن لعبة..." id="search-input">
+    <div class="search-icon">🔍</div>
+  </div>
+  
+  <div class="categories">
+    <button class="category-btn active" data-category="all">الكل</button>
+    <button class="category-btn" data-category="io">ألعاب io</button>
+    <button class="category-btn" data-category="arcade">أركيد</button>
+    <button class="category-btn" data-category="puzzle">ألغاز</button>
+    <button class="category-btn" data-category="action">أكشن</button>
+    <button class="category-btn" data-category="sports">رياضة</button>
+    <button class="category-btn" data-category="strategy">استراتيجية</button>
+  </div>
+  
+  <div class="game-count">عرض <span id="current-count">0</span> لعبة من أصل <span id="total-count">0</span></div>
+
+  <div class="grid" id="games-grid">
+    <!-- سيتم ملؤه بالJavaScript -->
+  </div>
+  
+  <div class="loader" id="loader">
+    جاري تحميل الألعاب...
+  </div>
+</div>
+
+<footer>
+  © 2026 مكتبة ألعاب المتصفح | جميع الألعاب مجانية وتلعب مباشرة في المتصفح
+</footer>
+
+<script>
+  // قائمة الألعاب الحقيقية مع روابطها
+  const allGames = [
+    // ألعاب io (25 لعبة)
+    { name: "Agar.io", category: "io", url: "https://agar.io", domain: "agar.io" },
+    { name: "Slither.io", category: "io", url: "https://slither.io", domain: "slither.io" },
+    { name: "Krunker.io", category: "io", url: "https://krunker.io", domain: "krunker.io" },
+    { name: "Diep.io", category: "io", url: "https://diep.io", domain: "diep.io" },
+    { name: "ZombsRoyale.io", category: "io", url: "https://zombsroyale.io", domain: "zombsroyale.io" },
+    { name: "Mope.io", category: "io", url: "https://mope.io", domain: "mope.io" },
+    { name: "Paper.io 2", category: "io", url: "https://paper-io.com", domain: "paper-io.com" },
+    { name: "Surviv.io", category: "io", url: "https://surviv.io", domain: "surviv.io" },
+    { name: "Shell Shockers", category: "io", url: "https://shellshock.io", domain: "shellshock.io" },
+    { name: "Skribbl.io", category: "io", url: "https://skribbl.io", domain: "skribbl.io" },
+    { name: "Bonk.io", category: "io", url: "https://bonk.io", domain: "bonk.io" },
+    { name: "Wings.io", category: "io", url: "https://wings.io", domain: "wings.io" },
+    { name: "Spinz.io", category: "io", url: "https://spinz.io", domain: "spinz.io" },
+    { name: "Starve.io", category: "io", url: "https://starve.io", domain: "starve.io" },
+    { name: "Moomoo.io", category: "io", url: "https://moomoo.io", domain: "moomoo.io" },
+    { name: "Wormate.io", category: "io", url: "https://wormate.io", domain: "wormate.io" },
+    { name: "PokemonCafe.io", category: "io", url: "https://pokemoncafe.io", domain: "pokemoncafe.io" },
+    { name: "Taming.io", category: "io", url: "https://taming.io", domain: "taming.io" },
+    { name: "Buildroyale.io", category: "io", url: "https://buildroyale.io", domain: "buildroyale.io" },
+    { name: "Battledudes.io", category: "io", url: "https://battledudes.io", domain: "battledudes.io" },
+    { name: "Brutal.io", category: "io", url: "https://brutal.io", domain: "brutal.io" },
+    { name: "Deeeep.io", category: "io", url: "https://deeeep.io", domain: "deeeep.io" },
+    { name: "Gats.io", category: "io", url: "https://gats.io", domain: "gats.io" },
+    { name: "Splix.io", category: "io", url: "https://splix.io", domain: "splix.io" },
+    { name: "Narwhale.io", category: "io", url: "https://narwhale.io", domain: "narwhale.io" },
+    
+    // ألعاب أركيد (25 لعبة)
+    { name: "Tetris", category: "arcade", url: "https://tetris.com/play-tetris", domain: "tetris.com" },
+    { name: "2048", category: "arcade", url: "https://2048game.com", domain: "2048game.com" },
+    { name: "Super Mario Bros", category: "arcade", url: "https://supermarioemulator.com/mario", domain: "supermarioemulator.com" },
+    { name: "Pac-Man", category: "arcade", url: "https://pacman.cc", domain: "pacman.cc" },
+    { name: "Space Invaders", category: "arcade", url: "https://playclassic.games/games/space-invaders-classic", domain: "playclassic.games" },
+    { name: "Snake", category: "arcade", url: "https://playsnake.org", domain: "playsnake.org" },
+    { name: "Bubble Shooter", category: "arcade", url: "https://bubbleshooter.net", domain: "bubbleshooter.net" },
+    { name: "Retro Bowl", category: "arcade", url: "https://retrobowl.cc", domain: "retrobowl.cc" },
+    { name: "Cookie Clicker", category: "arcade", url: "https://orteil.dashnet.org/cookieclicker", domain: "orteil.dashnet.org" },
+    { name: "Flappy Bird", category: "arcade", url: "https://flappybird.io", domain: "flappybird.io" },
+    { name: "Geometry Dash", category: "arcade", url: "https://geometrydash.io", domain: "geometrydash.io" },
+    { name: "Subway Surfers", category: "arcade", url: "https://subwaysurfers.io", domain: "subwaysurfers.io" },
+    { name: "Temple Run", category: "arcade", url: "https://templerun.io", domain: "templerun.io" },
+    { name: "Doodle Jump", category: "arcade", url: "https://doodlejump.io", domain: "doodlejump.io" },
+    { name: "Fruit Ninja", category: "arcade", url: "https://fruitninja.io", domain: "fruitninja.io" },
+    { name: "Crossy Road", category: "arcade", url: "https://crossyroad.io", domain: "crossyroad.io" },
+    { name: "Jetpack Joyride", category: "arcade", url: "https://jetpackjoyride.io", domain: "jetpackjoyride.io" },
+    { name: "Hill Climb Racing", category: "arcade", url: "https://hillclimbracing.io", domain: "hillclimbracing.io" },
+    { name: "Angry Birds", category: "arcade", url: "https://angrybirds.io", domain: "angrybirds.io" },
+    { name: "Cut the Rope", category: "arcade", url: "https://cuttherope.io", domain: "cuttherope.io" },
+    { name: "Plants vs Zombies", category: "arcade", url: "https://pvzgame.com", domain: "pvzgame.com" },
+    { name: "Minecraft Classic", category: "arcade", url: "https://classic.minecraft.net", domain: "classic.minecraft.net" },
+    { name: "Among Us", category: "arcade", url: "https://amongus.io", domain: "amongus.io" },
+    { name: "Fall Guys", category: "arcade", url: "https://fallguys.io", domain: "fallguys.io" },
+    { name: "Slope", category: "arcade", url: "https://slope-game.com", domain: "slope-game.com" },
+    
+    // ألعاب ألغاز (20 لعبة)
+    { name: "Sudoku", category: "puzzle", url: "https://sudoku.com", domain: "sudoku.com" },
+    { name: "Chess", category: "puzzle", url: "https://chess.com/play", domain: "chess.com" },
+    { name: "Checkers", category: "puzzle", url: "https://checkers.online", domain: "checkers.online" },
+    { name: "Backgammon", category: "puzzle", url: "https://backgammononline.com", domain: "backgammononline.com" },
+    { name: "Mahjong", category: "puzzle", url: "https://mahjongonline.com", domain: "mahjongonline.com" },
+    { name: "Solitaire", category: "puzzle", url: "https://solitaired.com", domain: "solitaired.com" },
+    { name: "Wordle", category: "puzzle", url: "https://www.nytimes.com/games/wordle", domain: "nytimes.com" },
+    { name: "Nonogram", category: "puzzle", url: "https://nonogram.com", domain: "nonogram.com" },
+    { name: "Flow Free", category: "puzzle", url: "https://flowfree.io", domain: "flowfree.io" },
+    { name: "Two Dots", category: "puzzle", url: "https://twodots.io", domain: "twodots.io" },
+    { name: "Monument Valley", category: "puzzle", url: "https://monumentvalleygame.com", domain: "monumentvalleygame.com" },
+    { name: "The Room", category: "puzzle", url: "https://theroomgame.com", domain: "theroomgame.com" },
+    { name: "Portal", category: "puzzle", url: "https://portalgame.io", domain: "portalgame.io" },
+    { name: "The Witness", category: "puzzle", url: "https://witnessgame.com", domain: "witnessgame.com" },
+    { name: "Baba Is You", category: "puzzle", url: "https://babaisyou.io", domain: "babaisyou.io" },
+    { name: "Human Fall Flat", category: "puzzle", url: "https://humanfallflat.io", domain: "humanfallflat.io" },
+    { name: "Golf With Friends", category: "puzzle", url: "https://golfwithfriends.io", domain: "golfwithfriends.io" },
+    { name: "Pico Park", category: "puzzle", url: "https://picopark.io", domain: "picopark.io" },
+    { name: "Heave Ho", category: "puzzle", url: "https://heaveho.io", domain: "heaveho.io" },
+    { name: "Keep Talking and Nobody Explodes", category: "puzzle", url: "https://keeptalkinggame.com", domain: "keeptalkinggame.com" },
+    
+    // ألعاب أكشن (20 لعبة)
+    { name: "1v1.LOL", category: "action", url: "https://1v1.lol", domain: "1v1.lol" },
+    { name: "Just Fall", category: "action", url: "https://justfall.io", domain: "justfall.io" },
+    { name: "Ravenfield", category: "action", url: "https://ravenfield.game", domain: "ravenfield.game" },
+    { name: "Bullet Force", category: "action", url: "https://bulletforce.io", domain: "bulletforce.io" },
+    { name: "Combat Online", category: "action", url: "https://combatonline.io", domain: "combatonline.io" },
+    { name: "Venge.io", category: "action", url: "https://venge.io", domain: "venge.io" },
+    { name: "Dealers.io", category: "action", url: "https://dealers.io", domain: "dealers.io" },
+    { name: "Arras.io", category: "action", url: "https://arras.io", domain: "arras.io" },
+    { name: "Woomy.io", category: "action", url: "https://woomy.io", domain: "woomy.io" },
+    { name: "Fireboy and Watergirl", category: "action", url: "https://fireboyandwatergirl.io", domain: "fireboyandwatergirl.io" },
+    { name: "Run 3", category: "action", url: "https://run3.io", domain: "run3.io" },
+    { name: "Happy Wheels", category: "action", url: "https://happywheels.io", domain: "happywheels.io" },
+    { name: "Tank Trouble", category: "action", url: "https://tanktrouble.io", domain: "tanktrouble.io" },
+    { name: "Stickman Hook", category: "action", url: "https://stickmanhook.io", domain: "stickmanhook.io" },
+    { name: "Moto X3M", category: "action", url: "https://motox3m.io", domain: "motox3m.io" },
+    { name: "Vex 7", category: "action", url: "https://vex7.io", domain: "vex7.io" },
+    { name: "Drift Hunters", category: "action", url: "https://drifthunters.io", domain: "drifthunters.io" },
+    { name: "Basket Random", category: "action", url: "https://basketrandom.io", domain: "basketrandom.io" },
+    { name: "Rocket Soccer", category: "action", url: "https://rocketsoccer.io", domain: "rocketsoccer.io" },
+    { name: "Squid Game", category: "action", url: "https://squidgame.io", domain: "squidgame.io" },
+    
+    // ألعاب رياضة (10 لعبة)
+    { name: "Basketball Stars", category: "sports", url: "https://basketballstars.io", domain: "basketballstars.io" },
+    { name: "Soccer Skills", category: "sports", url: "https://soccerskills.io", domain: "soccerskills.io" },
+    { name: "Tennis Masters", category: "sports", url: "https://tennismasters.io", domain: "tennismasters.io" },
+    { name: "Boxing Random", category: "sports", url: "https://boxingrandom.io", domain: "boxingrandom.io" },
+    { name: "Hockey.io", category: "sports", url: "https://hockey.io", domain: "hockey.io" },
+    { name: "Football.io", category: "sports", url: "https://football.io", domain: "football.io" },
+    { name: "Golf.io", category: "sports", url: "https://golf.io", domain: "golf.io" },
+    { name: "Cricket.io", category: "sports", url: "https://cricket.io", domain: "cricket.io" },
+    { name: "Baseball.io", category: "sports", url: "https://baseball.io", domain: "baseball.io" },
+    { name: "Basket Bros", category: "sports", url: "https://basketbros.io", domain: "basketbros.io" },
+    
+    // ألعاب استراتيجية (10 لعبة)
+    { name: "Clash Royale", category: "strategy", url: "https://clashroyale.io", domain: "clashroyale.io" },
+    { name: "Bloons TD", category: "strategy", url: "https://bloonstd.io", domain: "bloonstd.io" },
+    { name: "Kingdom Rush", category: "strategy", url: "https://kingdomrush.io", domain: "kingdomrush.io" },
+    { name: "Plague Inc", category: "strategy", url: "https://plagueinc.io", domain: "plagueinc.io" },
+    { name: "Rebel Inc", category: "strategy", url: "https://rebelinc.io", domain: "rebelinc.io" },
+    { name: "Civilization", category: "strategy", url: "https://civilization.io", domain: "civilization.io" },
+    { name: "Age of War", category: "strategy", url: "https://ageofwar.io", domain: "ageofwar.io" },
+    { name: "Empire Earth", category: "strategy", url: "https://empireearth.io", domain: "empireearth.io" },
+    { name: "Rise of Nations", category: "strategy", url: "https://riseofnations.io", domain: "riseofnations.io" },
+    { name: "Stronghold", category: "strategy", url: "https://stronghold.io", domain: "stronghold.io" }
+  ];
+
+  // صورة افتراضية في حالة عدم توفر أيقونة
+  const defaultIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230080ff'/%3E%3Ctext x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle'%3E🎮%3C/text%3E%3C/svg%3E";
+
+  // دالة للحصول على أيقونة الموقع من Google
+  function getFaviconUrl(domain) {
+    return `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;
+  }
+
+  // تهيئة الصفحة
+  document.addEventListener('DOMContentLoaded', function() {
+    const gamesGrid = document.getElementById('games-grid');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const currentCountEl = document.getElementById('current-count');
+    const totalCountEl = document.getElementById('total-count');
+    const loader = document.getElementById('loader');
+    const searchInput = document.getElementById('search-input');
+    
+    // عرض العدد الإجمالي للألعاب
+    totalCountEl.textContent = allGames.length;
+    
+    // عرض جميع الألعاب أولاً
+    displayGames('all');
+    
+    // إضافة أحداث لأزرار التصنيفات
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        categoryButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        
+        const category = this.getAttribute('data-category');
+        displayGames(category);
+      });
+    });
+    
+    // إضافة حدث البحث
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+      if (searchTerm.length === 0) {
+        const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+        displayGames(activeCategory);
+      } else {
+        searchGames(searchTerm);
+      }
+    });
+    
+    // دالة البحث عن الألعاب
+    function searchGames(searchTerm) {
+      loader.style.display = 'block';
+      gamesGrid.innerHTML = '';
+      
+      setTimeout(() => {
+        const filteredGames = allGames.filter(game => 
+          game.name.toLowerCase().includes(searchTerm) || 
+          game.category.toLowerCase().includes(searchTerm)
+        );
+        
+        currentCountEl.textContent = filteredGames.length;
+        
+        if (filteredGames.length === 0) {
+          gamesGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+              <h3>لم يتم العثور على ألعاب تطابق البحث</h3>
+              <p>حاول استخدام كلمات بحث أخرى</p>
+            </div>
+          `;
+        } else {
+          filteredGames.forEach(game => {
+            createGameCard(game);
+          });
+        }
+        
+        loader.style.display = 'none';
+      }, 300);
+    }
+    
+    // دالة لعرض الألعاب حسب التصنيف
+    function displayGames(category) {
+      loader.style.display = 'block';
+      gamesGrid.innerHTML = '';
+      
+      setTimeout(() => {
+        const filteredGames = category === 'all' 
+          ? allGames 
+          : allGames.filter(game => game.category === category);
+        
+        currentCountEl.textContent = filteredGames.length;
+        
+        filteredGames.forEach(game => {
+          createGameCard(game);
+        });
+        
+        loader.style.display = 'none';
+      }, 300);
+    }
+    
+    // دالة لإنشاء بطاقة لعبة
+    function createGameCard(game) {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = game.url;
+      card.target = '_blank';
+      card.title = `${game.name} - ${game.category}`;
+      
+      // إنشاء عنصر الصورة (الأيقونة)
+      const img = document.createElement('img');
+      img.alt = game.name;
+      img.loading = 'lazy';
+      
+      // استخدام Google Favicon API للحصول على الأيقونة
+      img.src = getFaviconUrl(game.domain);
+      img.onerror = function() {
+        this.src = defaultIcon;
+      };
+      
+      card.appendChild(img);
+      
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      
+      const span = document.createElement('span');
+      span.textContent = game.name;
+      overlay.appendChild(span);
+      
+      card.appendChild(overlay);
+      gamesGrid.appendChild(card);
+    }
+    
+    // إضافة تأثير عند التمرير
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.background = 'rgba(0,0,0,0.5)';
+        header.style.backdropFilter = 'blur(15px)';
+      } else {
+        header.style.background = 'rgba(0,0,0,.35)';
+        header.style.backdropFilter = 'blur(10px)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
